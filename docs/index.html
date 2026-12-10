@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fi Pack Walks · Saturday, January 9</title>
+<style>
+  :root {
+    --yellow: #FFFA01; --black: #000; --bg: #FAFAFA; --bg2: #F0F0F0; --surface: #FFF;
+    --fg: #000; --fg2: #555; --muted: #888; --border: #E0E0E0; --red: #CB333B; --green: #009A44;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Messina Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.5; }
+  ::selection { background: var(--yellow); color: var(--black); }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; font-weight: 700; }
+  .eyebrow { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg2); margin-bottom: 10px; }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 10; background: var(--black); color: #fff; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { display: block; height: 26px; width: auto; fill: var(--yellow); }
+  .logolink { display: block; line-height: 0; }
+  .btn { display: inline-block; background: var(--yellow); color: var(--black); font-weight: 700; text-decoration: none;
+    border: 0; border-radius: 999px; padding: 12px 22px; font-size: 16px; cursor: pointer; font-family: inherit; }
+  .btn:hover { filter: brightness(0.95); }
+  .btn.small { padding: 8px 16px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); }
+
+  /* hero */
+  .hero { background: var(--black); color: #fff; padding: 40px 0 56px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(3rem, 12vw, 6.5rem); line-height: 0.92; letter-spacing: -0.04em; font-weight: 800; color: var(--yellow); text-transform: uppercase; }
+  .hero p.lede { font-size: clamp(1.1rem, 2vw, 1.35rem); color: #ddd; max-width: 34ch; margin: 20px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .fact { border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; }
+  .hero img { width: 100%; border-radius: 20px; display: block; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 56px; } .hero { padding: 64px 0 80px; } }
+
+  /* sections */
+  section { padding: 64px 0; }
+  .steps { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-weight: 800; margin-bottom: 12px; }
+  .step h3 { font-size: 1.2rem; margin-bottom: 6px; }
+  .step p { margin: 0; color: var(--fg2); }
+  #reactive { padding-top: 56px; }
+  @media (min-width: 1000px) { .rsteps { grid-template-columns: repeat(5, 1fr); } }
+  .rline { font-size: 13px; margin: 0; }
+  .rline a { font-weight: 600; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  .rules { background: var(--yellow); }
+  .rules ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 10px 32px; }
+  .rules li { font-weight: 600; font-size: 1.05rem; padding-left: 28px; position: relative; }
+  .rules li::before { content: "🐾"; position: absolute; left: 0; font-size: 16px; }
+  @media (min-width: 760px) { .rules ul { grid-template-columns: 1fr 1fr; } }
+
+  /* walks */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--black); color: #fff; border-color: var(--black); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { font-size: 1.35rem; }
+  .card .state { color: var(--muted); font-weight: 600; }
+  .host { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--fg2); }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--black); color: var(--yellow); display: grid; place-items: center; font-weight: 800; flex: none; }
+  .host a { color: var(--fg); font-weight: 600; text-decoration: none; }
+  .where { font-size: 14px; }
+  .where b { display: block; font-size: 15px; }
+  .where a { color: var(--fg2); }
+  .tbc { display: inline-block; background: var(--bg2); border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 600; color: var(--fg2); }
+  .tagline { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin: -4px 0 0; }
+  .blurb { font-size: 15px; margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--yellow); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+  .after { font-size: 14px; margin: 0; }
+  .gk { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 2px 0 -4px; }
+  .notes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--fg2); }
+  .card .btn { margin-top: auto; align-self: flex-start; }
+  .time { font-size: 14px; font-weight: 600; }
+  .more { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 760px) { .more { grid-template-columns: 1fr 1fr; } }
+  .buddy { background: var(--black); color: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .buddy h3 { font-size: 1.6rem; }
+  .buddy p { margin: 0 0 6px; color: #ccc; }
+  .buddy .btn { margin-top: auto; }
+  .buddy.request { background: var(--yellow); color: var(--black); }
+  .buddy.request p, .buddy.request .eyebrow { color: var(--black); }
+  .hash { color: var(--yellow); }
+  .btn.dark { background: var(--black); color: var(--yellow); }
+  .hashband { background: var(--black); color: #fff; text-align: center; padding: 40px 0; }
+  .hashband .tag-big { font-size: clamp(2.2rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; color: var(--yellow); line-height: 1; }
+  .hashband p { margin: 10px auto 0; color: #ccc; max-width: 46ch; }
+  .lead { display: none; }
+  .is-lead .lead { display: grid; }
+  .is-lead .walk-only { display: none; }
+
+  /* form */
+  .signup { background: var(--bg2); }
+  form { background: var(--surface); border-radius: 22px; padding: 24px; margin-top: 24px; max-width: 760px; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 640px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .req { color: var(--red); }
+  .opt { color: var(--muted); font-weight: 400; }
+  input[type=text], input[type=email], input[type=tel], select {
+    width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--fg); }
+  input:focus, select:focus, .waiver:focus { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--black); }
+  .field { margin-bottom: 16px; }
+  .radios { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radios label { font-weight: 400; display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; margin: 0; cursor: pointer; }
+  .picked { font-size: 14px; color: var(--fg2); margin-top: 6px; }
+  .waiver { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; height: 220px; overflow: auto; font-size: 13px; line-height: 1.55; color: var(--fg2); background: var(--bg); }
+  .waiver h4 { margin: 0 0 8px; color: var(--fg); font-size: 14px; }
+  .waiver p { margin: 0 0 10px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; margin: 12px 0; }
+  .check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--black); }
+  .hp { position: absolute; left: -9999px; }
+  .error { color: var(--red); font-weight: 600; min-height: 1.5em; margin: 8px 0; }
+  .done { display: none; background: var(--surface); border-radius: 22px; padding: 28px; margin-top: 24px; max-width: 760px; border: 3px solid var(--yellow); }
+  .done h3 { font-size: 1.6rem; margin-bottom: 8px; }
+
+  /* faq */
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--fg2); }
+
+  footer { background: var(--black); color: #aaa; padding: 36px 0; font-size: 14px; }
+  footer .logo { height: 24px; }
+  footer p { margin: 8px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logolink" href="#top"><svg class="logo" viewBox="441 261 666 579" role="img" aria-label="Fi"><path d="M441 840 517 585H458L496 458H555L570 408C600 305 680 261 780 261H904L866 388H787C750 389 733 400 725 430L717 458H821L782 585H679L603 840Z M945 261H1107L1069 388H907Z M900 423H1061L937 840H775Z"/></svg></a>
+    <a class="btn small" href="#signup">Save your spot</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Fi Pack<br>Walks</h1>
+      <p class="lede">One day. Twelve cities. Hundreds of dogs. Join a Fi ambassador and the local pack for a free group walk.</p>
+      <div class="facts">
+        <span class="fact">Saturday, January 9</span>
+        <span class="fact">12:00 PM local</span>
+        <span class="fact">About 1 hour</span>
+        <span class="fact">Free</span>
+      </div>
+      <a class="btn" href="#signup">Save your spot</a>
+      <a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff;margin-left:8px" href="#walks">Find your city</a>
+    </div>
+    <img src="img/hero.jpg" alt="A big group of people and their dogs cheering on a waterfront walk">
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Show up. Walk. Meet your pack.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick your city</h3><p>Choose the walk near you and sign up below. You'll get a confirmation email with the meet spot and a calendar invite.</p></div>
+      <div class="step"><div class="n">2</div><h3>Walk with the pack</h3><p>Your local Fi ambassador leads an easy, hour-long walk. Every walk happens on the same day across the country.</p></div>
+      <div class="step"><div class="n">3</div><h3>Leave with goodies</h3><p>Fi totes, tennis balls, a shot at a free Fi collar, and a thank-you coupon in your inbox after the walk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#000">Pack rules</div>
+    <h2>Good walks, good dogs.</h2>
+    <ul>
+      <li>Dogs on a standard leash at all times. No retractable leashes.</li>
+      <li>Dogs must be friendly with people and up to date on vaccines.</li>
+      <li>Reactive pups are welcome. <a href="#reactive">See the reactive plan.</a></li>
+      <li>No greetings on leash unless both owners say yes.</li>
+      <li>Bring water and poop bags, and dress for the weather.</li>
+      <li>Kids are welcome with an adult who signs up for them.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="reactive">
+  <div class="wrap">
+    <div class="eyebrow">Reactive pups</div>
+    <h2>Every walk has a plan for dogs who need space.</h2>
+    <div class="steps rsteps">
+      <div class="step"><div class="n">1</div><h3>Check in with your host</h3><p>Arrive a few minutes early and say hi. Your host will point you to a quieter spot to wait.</p></div>
+      <div class="step"><div class="n">2</div><h3>Start a little later</h3><p>Head out about 5 minutes after the main pack and walk at the back.</p></div>
+      <div class="step"><div class="n">3</div><h3>Keep your distance</h3><p>Stay at least two leash lengths from other dogs. Cross the path or pause whenever you need to.</p></div>
+      <div class="step"><div class="n">4</div><h3>Wear yellow</h3><p>Tie something yellow on the leash. It tells everyone your dog needs space, so they won't come over to say hi.</p></div>
+      <div class="step"><div class="n">5</div><h3>Leave any time</h3><p>Turn back early or skip the hangout after. You'll still get the thank-you coupon.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="walks">
+  <div class="wrap">
+    <div class="eyebrow">The walks</div>
+    <h2>Find your pack.</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by region"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more">
+      <div class="buddy">
+        <div class="eyebrow" style="color:var(--yellow)">No walk near you?</div>
+        <h3>Walk with a buddy.</h3>
+        <p>Join the pack from anywhere. Walk with a friend on Saturday, January 9, post it with <b class="hash">#FiPackWalk</b> and tag <b class="hash">@fi.tracking</b>, and you'll get the same thank-you coupon as the walkers.</p>
+        <button class="btn" type="button" data-pick="buddy">I'll walk with a buddy</button>
+      </div>
+      <div class="buddy request">
+        <div class="eyebrow">Next time</div>
+        <h3>Bring a pack walk to your city.</h3>
+        <p>Tell us where you are. The cities with the most requests get the next walks, and you'll be the first to know. Want to host? Let us know.</p>
+        <button class="btn dark" type="button" data-pick="request">Request a walk</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div class="eyebrow">Sign up</div>
+    <h2>Save your spot.</h2>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="walkId">Which walk? <span class="req">*</span></label>
+        <select id="walkId" name="walkId" required></select>
+        <div class="picked" id="picked"></div>
+      </div>
+      <div class="row two">
+        <div class="field"><label for="firstName">First name <span class="req">*</span></label><input type="text" id="firstName" name="firstName" autocomplete="given-name" required maxlength="60"></div>
+        <div class="field"><label for="lastName">Last name <span class="req walk-only">*</span></label><input type="text" id="lastName" name="lastName" autocomplete="family-name" required maxlength="60"></div>
+      </div>
+      <div class="row two">
+        <div class="field"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
+        <div class="field walk-only"><label for="phone">Phone <span class="opt">(optional, for day-of updates)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30"></div>
+      </div>
+      <div class="row two lead">
+        <div class="field"><label for="userCity">Your city <span class="req">*</span></label><input type="text" id="userCity" name="userCity" autocomplete="address-level2" maxlength="80"></div>
+        <div class="field"><label for="zip">ZIP code <span class="req">*</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="\d{5}"></div>
+      </div>
+      <label class="check lead" style="display:none" id="hostWrap"><input type="checkbox" id="host" name="host"> <span>I'd be interested in hosting a Fi Pack Walk in my city.</span></label>
+      <div class="row two">
+        <div class="field"><label for="dogNames">Your dog's name(s)</label><input type="text" id="dogNames" name="dogNames" maxlength="120"></div>
+        <div class="field walk-only"><label for="dogCount">How many dogs are coming?</label>
+          <select id="dogCount" name="dogCount"><option>1</option><option>2</option><option>3+</option></select></div>
+      </div>
+      <div class="field">
+        <label>Does your dog wear a Fi collar?</label>
+        <div class="radios">
+          <label><input type="radio" name="hasFi" value="Yes"> Yes</label>
+          <label><input type="radio" name="hasFi" value="No"> No</label>
+          <label><input type="radio" name="hasFi" value="Not yet, but curious"> Not yet, but curious</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="heard">How did you hear about the walk? <span class="opt">(optional)</span></label>
+        <select id="heard" name="heard">
+          <option value="">Choose one</option><option>Fi app</option><option>Email from Fi</option><option>Fi on Instagram or TikTok</option>
+          <option>My local host</option><option>A friend</option><option>Other</option>
+        </select>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field walk-only">
+        <label id="waiverLabel">Participant waiver and release <span class="req">*</span></label>
+        <div class="waiver" tabindex="0" role="region" aria-labelledby="waiverLabel">
+          <h4>Fi Pack Walk Participant Waiver, Release of Liability and Media Release</h4>
+          <p>Please read carefully. By signing below, you give up certain legal rights.</p>
+          <p><b>1. The activity.</b> Fi Pack Walks are free, casual group dog walks on public trails, parks and sidewalks, led by volunteer community hosts ("Hosts") and promoted by Barking Labs, Inc. d/b/a Fi ("Fi").</p>
+          <p><b>2. Assumption of risk.</b> I understand that walking with dogs in a group carries risks, including but not limited to: dog bites, scratches, fights or jumping; being pulled, tripping or falling; uneven terrain, traffic, cyclists and other trail users; weather, heat, cold, ice and wildlife; and illness or injury to me or my dog. I voluntarily choose to take part and accept these risks, known and unknown.</p>
+          <p><b>3. My dog, my responsibility.</b> I am the owner or legal guardian of any dog I bring. I confirm my dog is current on all vaccinations and licensing required where I live, is in good health, is not in heat, and has no history of serious aggression toward people or dogs. I will keep my dog on a standard leash (no retractable leashes) at all times, clean up after my dog, and follow the Host's instructions and all park rules. I am solely responsible for my dog's behavior and for any injury or damage my dog causes to any person, dog or property.</p>
+          <p><b>4. Release.</b> To the fullest extent allowed by law, I release, waive and agree not to sue Fi, its parents, affiliates, officers, employees and agents, and the Hosts (together, the "Released Parties") for any claim, injury, illness, death, loss or damage to me, my dog or my property arising from or related to my participation, including claims caused by the ordinary negligence of a Released Party. This release does not apply to gross negligence or willful misconduct.</p>
+          <p><b>5. Indemnity.</b> I agree to cover the Released Parties for any claim made by anyone else arising from my or my dog's actions during the walk.</p>
+          <p><b>6. Medical.</b> I am physically able to take part. If I or my dog need emergency care, I authorize Hosts to call for help, and I am responsible for any resulting costs.</p>
+          <p><b>7. Photos and video.</b> I understand the walk will be photographed and filmed. I grant Fi permission to use photos, video and audio of me and my dog from the walk, without payment, in any media worldwide, including social media, email and advertising.</p>
+          <p><b>8. Minors.</b> I am 18 or older. If I bring anyone under 18, I sign on their behalf as their parent or legal guardian, and they will stay with me during the walk.</p>
+          <p><b>9. General.</b> Participation is free and voluntary. Hosts may change the route or time, or cancel for weather or safety. If any part of this waiver is found unenforceable, the rest still applies. My typed name below is my electronic signature.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="waiver" name="waiver" required> <span>I have read and agree to the Participant Waiver, Release of Liability and Media Release. <span class="req">*</span></span></label>
+        <label for="signature">Type your full name to sign <span class="req">*</span></label>
+        <input type="text" id="signature" name="signature" autocomplete="name" required maxlength="120">
+      </div>
+
+      <label class="check lead" style="display:none" id="mediaWrap"><input type="checkbox" id="media" name="media"> <span>Fi can repost my #FiPackWalk photos and videos.</span></label>
+      <p class="opt" style="font-size:13px;margin:12px 0 0">By signing up, you agree to get emails from Fi about pack walks, news and offers. Unsubscribe anytime.</p>
+
+      <div class="error" id="error" role="alert"></div>
+      <button class="btn" type="submit" id="submit">Save my spot</button>
+    </form>
+
+    <div class="done" id="done" role="status">
+      <h3 id="doneTitle">You're in! 🐾</h3>
+      <p id="doneText"></p>
+      <p>Check your inbox for a confirmation email.</p>
+      <p><b id="doneShare"></b></p>
+    </div>
+  </div>
+</section>
+
+<div class="hashband">
+  <div class="wrap">
+    <div class="tag-big">#FiPackWalk</div>
+    <p>Walking with us or with a buddy, post your pack on January 9 with #FiPackWalk and tag <a href="https://instagram.com/fi.tracking" target="_blank" rel="noopener" style="color:var(--yellow)">@fi.tracking</a>. Your photos could be in the national recap.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="eyebrow">FAQ</div>
+    <h2 style="margin-bottom:20px">Good questions.</h2>
+    <details><summary>Do I need a Fi collar to join?</summary><p>Nope. Every good dog is welcome. Fi members and the Fi-curious alike.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The walk is free. A couple of spots charge for parking or park entry, which we note on the walk card.</p></details>
+    <details><summary>Can I bring more than one dog?</summary><p>Yes, as long as you can comfortably handle them all on standard leashes.</p></details>
+    <details><summary>My dog is reactive. Can we come?</summary><p>Yes. Every walk follows the same <a href="#reactive">reactive plan</a>: check in with your host, start about 5 minutes after the pack, keep two leash lengths of space, and tie something yellow on the leash. Busy city walks are noted on the walk card.</p></details>
+    <details><summary>What if the weather is bad?</summary><p>We walk in most weather. If a host needs to move or cancel a walk for safety, we'll email everyone signed up for that city.</p></details>
+    <details><summary>Can I bring my kids?</summary><p>Yes. Kids are welcome with an adult who signs up for them and keeps them close.</p></details>
+    <details><summary>Will I be on camera?</summary><p>Probably! Hosts film each walk for a national recap. If you'd rather not be filmed, let your host know when you arrive.</p></details>
+    <details><summary>Can't make it after signing up?</summary><p>No problem, no need to cancel. We'd love to see you at the next one.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo" viewBox="441 261 666 579" role="img" aria-label="Fi"><path d="M441 840 517 585H458L496 458H555L570 408C600 305 680 261 780 261H904L866 388H787C750 389 733 400 725 430L717 458H821L782 585H679L603 840Z M945 261H1107L1069 388H907Z M900 423H1061L937 840H775Z"/></svg>
+    <p>Fi Pack Walks are hosted by Fi ambassadors in their own communities.</p>
+    <p>&copy; Fi. By signing up, you agree to get emails from Fi. Unsubscribe anytime.</p>
+  </div>
+</footer>
+
+<script>window.SIGNUP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHACJlDWR3k2uJz-ITyXa2XGnG4qUmdiOp715B_-whVlODiiidtDPIPmlR1-LzrIfv/exec';</script>
+<script>
+  const WALKS = [{"id":"sanjuan","city":"San Juan","state":"PR","host":"Ana","handle":"rocco_adventures","dogs":"Rocco & Polo","tagline":"River views, island breeze","blurb":"Rocco and Polo lead the only island walk of the day, along the shady Río Bayamón trail with benches for water breaks.","tags":["About 1 hour","Riverside trail","Small group"],"place":"Parque Lineal Río Bayamón (La Cambija)","address":"Parque Lineal Río Bayamón, La Cambija parking lot, Bayamón, PR","meet":"Meet under the gazebo in the parking lot.","after":"Coffee and lemonade in the lot when you finish.","notes":["Free parking"],"tz":"America/Puerto_Rico","start":"12:00","end":"13:00","status":"confirmed"},{"id":"orlando","city":"Orlando","state":"FL","host":"Angie","handle":"obiandendor","dogs":"Obi & Endor","tagline":"Two pups, one shady greenway","blurb":"Obi and Endor take the pack out along the Little Econ trail at Jay Blanchard Park. Flat, easy and friendly for first-timers.","tags":["About 1 hour","Paved and flat","Good for first-timers"],"place":"Jay Blanchard Park trail","address":"Jay Blanchard Park, Orlando, FL 32817","meet":"Exact meet spot coming soon. We will email you before the walk.","after":"","notes":["Lots of parking"],"tz":"America/New_York","start":"12:00","end":"13:00","status":"tbc"},{"id":"tampa","city":"Tampa","state":"FL","host":"Makenzie","handle":"downtown_finn","dogs":"Finley & Fletcher","tagline":"Shops, donuts and the bay","blurb":"Finley and Fletcher walk you from Hyde Park Village down to Bayshore Boulevard for water views, then loop back past Salty Donut and Buddy Brew.","tags":["About 1 hour","Sidewalks","Bay views"],"place":"Hyde Park Village","address":"Hyde Park Village, Tampa, FL 33606","meet":"Meet at the fountain.","after":"Stick around to shop or grab a coffee in the Village.","notes":["Free parking in the 3 Hyde Park garages"],"tz":"America/New_York","start":"12:00","end":"13:00","status":"confirmed"},{"id":"carmel","city":"Westfield","state":"IN","host":"Clare","handle":"indie.theminiaussie","dogs":"Indie","tagline":"Walk first, then off-leash play","blurb":"Indie the mini Aussie starts the pack at Crate Escapes, a dog park bar. Walk a paved loop where you pick your distance, from 1 to 3 miles, then come back for off-leash play and a drink.","tags":["1 to 3 miles","Paved path","Dog park bar"],"place":"Crate Escapes Dog Park + Bar","address":"Crate Escapes, 18595 Carousel Ln, Westfield, IN 46074","meet":"Meet in front of Crate Escapes. The walk starts and ends here.","after":"Hang out at Crate Escapes: dog park for them, drinks for you.","notes":["Free parking in the Crate Escapes lot, just south of Grand Park","Off-leash play after the walk is optional and follows Crate Escapes' park rules"],"tz":"America/Indiana/Indianapolis","start":"12:00","end":"13:00","status":"confirmed"},{"id":"denver","city":"Denver","state":"CO","host":"Courtney","handle":"atticustheshep","dogs":"Atticus","tagline":"Skyline on one side, mountains on the other","blurb":"Atticus leads a full lap of Sloan's Lake, Denver's biggest, with downtown and Front Range views the whole way around.","tags":["2.7 mile loop","Paved and flat","Mountain views"],"place":"Sloan's Lake Park","address":"Sloan's Lake Park, Denver, CO 80212","meet":"Quick intros before we head out.","after":"Coffee before or a brewery after for anyone who wants.","notes":["Parking in the lot and the neighborhood","Rain, snow or shine"],"tz":"America/Denver","start":"12:00","end":"13:00","status":"confirmed"},{"id":"cosprings","city":"Colorado Springs","state":"CO","host":"Katie","handle":"beeingsquid","dogs":"Squid","tagline":"Red rocks and Pikes Peak","blurb":"Squid takes the pack through red sandstone fins with Pikes Peak in view. The most rugged walk of the day, and the prettiest.","tags":["About 2 miles","Dirt trail","Some hills"],"place":"Red Rocks Open Space","address":"Red Rocks Open Space, 3615 W High St, Colorado Springs, CO 80904","meet":"Meet at the main parking lot.","after":"Coffee or brews after for anyone who wants.","notes":["Big main lot plus 2 smaller lots","Dress for cold and snow","Cell signal can be spotty"],"tz":"America/Denver","start":"12:00","end":"13:00","status":"confirmed"},{"id":"slc","city":"Salt Lake City","state":"UT","host":"Anna","handle":"oliver.in.the.wild","dogs":"Oliver","tagline":"Wasatch views, easy loop","blurb":"Oliver, an outdoorsy pup, keeps it chill with a loop around Sugar House Park and a full view of the snowy Wasatch.","tags":["Under 1 hour","Paved loop","Mountain views"],"place":"Sugar House Park","address":"Sugar House Park, 1330 E 2100 S, Salt Lake City, UT 84106","meet":"Look for the Fi setup at one of the pavilions.","after":"","notes":["Free parking inside the park"],"tz":"America/Denver","start":"12:00","end":"13:00","status":"confirmed"},{"id":"brooklyn","city":"Brooklyn","state":"NY","host":"Taryn","handle":"remyfrombk","dogs":"Remy","tagline":"A very Williamsburg walk","blurb":"Remy shows you his neighborhood with a full loop of McCarren Park, where Williamsburg meets Greenpoint. Expect lots of fellow dogs.","tags":["About 1 hour","City park","Busy and social"],"place":"McCarren Park","address":"McCarren Park, N 12th St & Bedford Ave, Brooklyn, NY","meet":"Meet at the N 12th St & Bedford Ave entrance.","after":"Dog-friendly coffee at the Parkhouse.","notes":["Close to the L at Bedford Ave; street parking is tight","Busiest walk of the day, so reactive pups should follow the reactive plan closely or join as a buddy walk"],"tz":"America/New_York","start":"12:00","end":"13:00","status":"confirmed"},{"id":"la","city":"Los Angeles","state":"CA","host":"Tanya","handle":"brunothelabrodoodle","dogs":"Bruno","tagline":"Downtown views, wide open lawns","blurb":"Bruno the labradoodle leads an easy loop of LA State Historic Park, with the downtown skyline right in front of you and Chinatown next door.","tags":["About 1 hour","Flat paths","Skyline views"],"place":"Los Angeles State Historic Park","address":"Los Angeles State Historic Park, 1245 N Spring St, Los Angeles, CA 90012","meet":"Meet at the park entrance on N Spring St.","after":"","notes":["Parking is limited, so arrive early or take the Metro to Chinatown station"],"tz":"America/Los_Angeles","start":"12:00","end":"13:00","status":"confirmed"},{"id":"longbeach","city":"Long Beach","state":"CA","host":"Roshni","handle":"pepperoflongbeach","dogs":"Pepper","tagline":"Marina to the beach path","blurb":"Pepper takes the pack along the waterfront, past the marina and onto the beach path. Sea breeze guaranteed.","tags":["About 1 hour","Waterfront path","Ocean views"],"place":"Long Beach Convention Center","address":"Long Beach Convention Center parking lot, near 565 E Seaside Way, Long Beach, CA 90802","meet":"Meet in the Convention Center lot along Seaside Way.","after":"","notes":["Paid parking in the Convention Center lot"],"tz":"America/Los_Angeles","start":"12:00","end":"13:00","status":"confirmed"},{"id":"orange","city":"Orange County","state":"CA","host":"Brianna","handle":"husky.namedbleu","dogs":"Bleu","tagline":"Canyon trails with a husky","blurb":"Bleu the husky leads a loop through the rolling hills of Peters Canyon. Small group, real trail, big views.","tags":["About 2 miles","Dirt trail","Small group"],"place":"Peters Canyon Regional Park","address":"Peters Canyon Regional Park, Orange, CA 92869","meet":"Meet at the main trailhead.","after":"Coffee for anyone who wants.","notes":["Paid parking, $5"],"tz":"America/Los_Angeles","start":"12:00","end":"13:00","status":"confirmed"},{"id":"carlsbad","city":"Carlsbad","state":"CA","host":"Kim","handle":"pete_the_goldenboy","dogs":"Pete","tagline":"A lake loop with a golden boy","blurb":"Pete the golden leads a lap of Lake Calavera on wide fire roads and boardwalks. Short, scenic and easy on paws.","tags":["1.9 mile loop","About 45 min","Wide fire roads"],"place":"Lake Calavera Preserve","address":"Lake Calavera Preserve, 4400 Tamarack Ave, Carlsbad, CA 92010","meet":"Meet by the trailhead kiosk and restrooms next to the parking lot.","after":"Coffee in Carlsbad Village.","notes":["Free parking, restrooms and water fountain at the trailhead"],"tz":"America/Los_Angeles","start":"12:00","end":"13:00","status":"confirmed"}];
+  const WAIVER_VERSION = "draft-2026-12-08";
+  const REGIONS = { 'East': ['PR','FL','NY'], 'Midwest': ['IN'], 'Mountain': ['CO','UT'], 'West Coast': ['CA'] };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const maps = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
+  const t12 = t => { const [h,m] = t.split(':').map(Number); return ((h % 12) || 12) + ':' + String(m).padStart(2,'0') + (h < 12 ? ' AM' : ' PM'); };
+
+  function card(w) {
+    return '<article class="card" data-state="' + w.state + '">' +
+      '<h3>' + esc(w.city) + ' <span class="state">' + esc(w.state) + '</span></h3>' +
+      '<p class="tagline">' + esc(w.tagline) + '</p>' +
+      '<div class="tags">' + w.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>' +
+      '<p class="blurb">' + esc(w.blurb) + '</p>' +
+      '<div class="host"><div class="avatar">' + esc(w.host[0]) + '</div><div>Hosted by <b>' + esc(w.host) + '</b> &amp; ' + esc(w.dogs) +
+        '<br><a href="https://instagram.com/' + encodeURIComponent(w.handle) + '" target="_blank" rel="noopener">@' + esc(w.handle) + '</a></div></div>' +
+      '<div class="time">Sat, Jan 9 · ' + t12(w.start) + ' to ' + t12(w.end) + ' local</div>' +
+      '<div class="where"><b>' + esc(w.place) + (w.status === 'tbc' ? ' <span class="tbc">Exact spot coming soon</span>' : '') + '</b>' +
+        (w.status === 'tbc' ? '' : '<a href="' + maps(w.address) + '" target="_blank" rel="noopener">' + esc(w.address) + '</a><br>') + esc(w.meet) + '</div>' +
+      (w.after ? '<p class="after"><b>After the walk:</b> ' + esc(w.after) + '</p>' : '') +
+      '<p class="rline">🟡 Reactive pups welcome: <a href="#reactive">see the plan</a></p>' +
+      (w.notes.length ? '<div class="gk">Good to know</div><ul class="notes">' + w.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') +
+      '<button class="btn small" type="button" data-pick="' + w.id + '">Join ' + esc(w.host) + '\'s walk</button>' +
+    '</article>';
+  }
+
+  function renderGrid(region) {
+    const states = region && REGIONS[region];
+    $('grid').innerHTML = WALKS.filter(w => !states || states.includes(w.state)).map(card).join('');
+  }
+
+  function renderFilters() {
+    const names = ['All'].concat(Object.keys(REGIONS));
+    $('filters').innerHTML = names.map((n, i) => '<button class="chip" type="button" aria-pressed="' + (i === 0) + '" data-region="' + n + '">' + n + '</button>').join('');
+    $('filters').addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+      renderGrid(b.dataset.region === 'All' ? null : b.dataset.region);
+    });
+  }
+
+  function renderSelect() {
+    const sorted = WALKS.slice().sort((a, b) => a.city.localeCompare(b.city));
+    $('walkId').innerHTML = '<option value="">Choose your city</option>' +
+      sorted.map(w => '<option value="' + w.id + '">' + esc(w.city + ', ' + w.state + ' · ' + w.place) + '</option>').join('') +
+      '<option value="buddy">No walk near me: I\'ll walk with a buddy</option>' +
+      '<option value="request">Request a pack walk in my city next time</option>';
+    $('walkId').addEventListener('change', showPicked);
+  }
+
+  function showPicked() {
+    const w = WALKS.find(x => x.id === $('walkId').value);
+    const id = $('walkId').value, lead = id === 'buddy' || id === 'request';
+    $('form').classList.toggle('is-lead', lead);
+    $('hostWrap').style.display = id === 'request' ? 'flex' : 'none';
+    $('mediaWrap').style.display = id === 'buddy' ? 'flex' : 'none';
+    $('submit').textContent = id === 'request' ? 'Request a walk' : id === 'buddy' ? 'Count me in' : 'Save my spot';
+    $('picked').textContent = w ? ('Hosted by ' + w.host + ' · ' + t12(w.start) + ' local · ' + (w.status === 'tbc' ? w.place + ' (exact spot coming soon)' : w.address)) :
+      (id === 'buddy' ? 'Walk anywhere on January 9 and post it with #FiPackWalk and tag @fi.tracking. Same thank-you coupon.' :
+       id === 'request' ? 'Tell us where you are and we\'ll let you know when a walk is coming.' : '');
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]'); if (!b) return;
+    $('walkId').value = b.dataset.pick; showPicked();
+    $('signup').scrollIntoView();
+    setTimeout(() => $('firstName').focus({ preventScroll: true }), 400);
+  });
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, err = $('error');
+    const v = n => (f.elements[n] && f.elements[n].value || '').trim();
+    const id = v('walkId'), lead = id === 'buddy' || id === 'request';
+    const data = {
+      walkId: id, firstName: v('firstName'), lastName: v('lastName'), email: v('email'), phone: lead ? '' : v('phone'),
+      dogNames: v('dogNames'), dogCount: lead ? '' : v('dogCount'), heard: v('heard'), website: v('website'),
+      hasFi: (f.querySelector('input[name=hasFi]:checked') || {}).value || '',
+      userCity: lead ? v('userCity') : '', zip: lead ? v('zip') : '', host: id === 'request' && $('host').checked,
+      waiver: !lead && $('waiver').checked, signature: lead ? '' : v('signature'),
+      media: lead ? (id === 'buddy' && $('media').checked) : $('waiver').checked,
+      optIn: true, // email consent is the notice above the button
+    };
+    if (!id) return fail('Please pick a walk.', 'walkId');
+    if (!data.firstName) return fail('Please add your first name.', 'firstName');
+    if (!lead && !data.lastName) return fail('Please add your last name.', 'lastName');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return fail('Please enter a valid email address.', 'email');
+    if (lead && !data.userCity) return fail('Please add your city.', 'userCity');
+    if (lead && !/^\d{5}$/.test(data.zip)) return fail('Please add a 5-digit ZIP code.', 'zip');
+    if (!lead && !data.waiver) return fail('Please read and accept the waiver to join a walk.', 'waiver');
+    if (!lead && !data.signature) return fail('Please type your full name to sign the waiver.', 'signature');
+    err.textContent = '';
+    const label = $('submit').textContent;
+    $('submit').disabled = true; $('submit').textContent = 'Saving…';
+
+    const onOk = res => {
+      if (!res || !res.ok) { $('submit').disabled = false; $('submit').textContent = label; return fail((res && res.error) || 'Something went wrong. Please try again.'); }
+      const w = WALKS.find(x => x.id === id);
+      $('doneTitle').textContent = id === 'request' ? 'Request received! 🐾' : "You're in! 🐾";
+      $('doneText').textContent = w ? ('See you and your pup at ' + w.place + ' in ' + w.city + ' on Saturday, January 9 at ' + t12(w.start) + '.' + (res.duplicate ? ' (You were already signed up, so you\'re all set.)' : ''))
+        : id === 'buddy' ? 'Grab a buddy and walk on Saturday, January 9. Post it with #FiPackWalk and tag @fi.tracking so we can add your pack to the recap.'
+        : 'We\'ve counted ' + data.userCity + '. Get friends to request it too: the cities with the most requests get the next walks.';
+      $('doneShare').textContent = id === 'request' ? 'Know someone who\'d walk with you? Send them this page.' : 'On the day, post your pack with #FiPackWalk and tag @fi.tracking.';
+      f.style.display = 'none'; $('done').style.display = 'block'; $('done').scrollIntoView();
+    };
+    const onErr = () => { $('submit').disabled = false; $('submit').textContent = label; fail('Something went wrong. Please try again.'); };
+
+    if (window.SIGNUP_ENDPOINT) { // Cloudflare Worker or, on GitHub Pages, the Apps Script web app
+      // text/plain keeps this a "simple" request, so the browser skips the CORS preflight Apps Script can't answer.
+      fetch(window.SIGNUP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(r => r.json()).then(onOk).catch(onErr);
+    } else if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).submitSignup(data);
+    } else {
+      setTimeout(() => onOk({ ok: true }), 500); // local preview only
+    }
+  });
+
+  function fail(msg, focusId) { $('error').textContent = msg; if (focusId) $(focusId).focus(); }
+
+  renderFilters(); renderGrid(); renderSelect();
+</script>
+</body>
+</html>

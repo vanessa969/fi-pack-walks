@@ -1,0 +1,16 @@
+{
+  "name": "fi-pack-walks",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Every sign-up is saved here first, so nothing is lost even before the Google Sheet relay is set up.
+  "d1_databases": [{ "binding": "DB", "database_name": "fi-pack-walks", "database_id": "edef60d3-7d89-4c9d-83cb-807792cfe557" }],
+  // Retry anything that hasn't reached the Google Sheet, every 5 minutes.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "WAIVER_VERSION": "draft-2026-12-08",
+    // Apps Script web app URL (Deploy > Web app). Leave blank until it's deployed; rows stay in D1 until then.
+    "SHEET_RELAY_URL": "https://script.google.com/macros/s/AKfycbyHACJlDWR3k2uJz-ITyXa2XGnG4qUmdiOp715B_-whVlODiiidtDPIPmlR1-LzrIfv/exec"
+  }
+  // Secret: wrangler secret put RELAY_SECRET   (same value as Script Properties > RELAY_SECRET in Apps Script)
+}
