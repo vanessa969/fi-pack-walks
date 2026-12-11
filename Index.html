@@ -356,7 +356,6 @@
   function card(w) {
     return '<article class="card" data-state="' + w.state + '">' +
       '<h3>' + esc(w.city) + ' <span class="state">' + esc(w.state) + '</span></h3>' +
-      '<p class="tagline">' + esc(w.tagline) + '</p>' +
       '<div class="tags">' + w.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>' +
       '<p class="blurb">' + esc(w.blurb) + '</p>' +
       '<div class="host"><div class="avatar">' + esc(w.host[0]) + '</div><div>Hosted by <b>' + esc(w.host) + '</b> &amp; ' + esc(w.dogs) +
