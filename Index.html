@@ -365,7 +365,6 @@
       '<div class="where"><b>' + esc(w.place) + (w.status === 'tbc' ? ' <span class="tbc">Exact spot coming soon</span>' : '') + '</b>' +
         (w.status === 'tbc' ? '' : '<a href="' + maps(w.address) + '" target="_blank" rel="noopener">' + esc(w.address) + '</a><br>') + esc(w.meet) + '</div>' +
       (w.after ? '<p class="after"><b>After the walk:</b> ' + esc(w.after) + '</p>' : '') +
-      '<p class="rline">🟡 Reactive pups welcome: <a href="#reactive">see the plan</a></p>' +
       (w.notes.length ? '<div class="gk">Good to know</div><ul class="notes">' + w.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') +
       '<button class="btn small" type="button" data-pick="' + w.id + '">Join ' + esc(w.host) + '\'s walk</button>' +
     '</article>';
