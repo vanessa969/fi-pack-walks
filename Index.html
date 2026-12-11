@@ -156,7 +156,7 @@
       <p class="lede">One day. Twelve cities. Hundreds of dogs. Join a Fi ambassador and the local pack for a free group walk.</p>
       <div class="facts">
         <span class="fact">Saturday, January 9</span>
-        <span class="fact">12:00 PM local</span>
+        <span class="fact">Times vary by city</span>
         <span class="fact">About 1 hour</span>
         <span class="fact">Free</span>
       </div>
@@ -360,7 +360,7 @@
       '<div class="tags">' + w.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>' +
       '<p class="blurb">' + esc(w.blurb) + '</p>' +
       '<div class="host"><div class="avatar">' + esc(w.host[0]) + '</div><div>Hosted by <b>' + esc(w.host) + '</b> &amp; ' + esc(w.dogs) +
-        '<br><a href="https://instagram.com/' + encodeURIComponent(w.handle) + '" target="_blank" rel="noopener">@' + esc(w.handle) + '</a></div></div>' +
+        '<br>' + [w.handle, w.handle2].filter(Boolean).map(h => '<a href="https://instagram.com/' + encodeURIComponent(h) + '" target="_blank" rel="noopener">@' + esc(h) + '</a>').join(' · ') + '</div></div>' +
       '<div class="time">Sat, Jan 9 · ' + t12(w.start) + ' to ' + t12(w.end) + ' local</div>' +
       '<div class="where"><b>' + esc(w.place) + (w.status === 'tbc' ? ' <span class="tbc">Exact spot coming soon</span>' : '') + '</b>' +
         (w.status === 'tbc' ? '' : '<a href="' + maps(w.address) + '" target="_blank" rel="noopener">' + esc(w.address) + '</a><br>') + esc(w.meet) + '</div>' +
