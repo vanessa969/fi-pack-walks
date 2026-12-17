@@ -21,7 +21,7 @@ const CONFIG = {
   EVENT_DATE_LABEL: 'Saturday, January 9',
   SENDER_NAME: 'Fi Pack Walks',
   REPLY_TO: '',                         // optional: e.g. a shared team inbox. Blank = replies go to the script owner.
-  WAIVER_VERSION: 'draft-2026-12-08',   // bump this whenever the waiver text in Index.html changes
+  WAIVER_VERSION: '2026-12-17',   // bump this whenever the waiver text in Index.html changes
   SHEET_ID: '1I9cwtVAiIUuBdyHay6VvQXovlJ-eMWDHp0B2sSRebH4', // "Fi Pack Walks — Sign-ups" in Drive
   SHEET_NAME: 'Sign-ups',
 };
